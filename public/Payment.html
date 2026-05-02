@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Foodie</title>
+    <link rel="stylesheet" href="css/Payment.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="payment-container">
+        <h1>Secure Payment</h1>
+        <p class="summary">Total Amount to Pay: <strong id="payAmount">₹0</strong></p>
+        
+        <form id="paymentForm" action="/payment" method="POST">
+            <!-- Order Details -->
+            <input type="hidden" name="total_amount" id="formTotalAmount" value="0">
+            
+            <div class="form-group">
+                <label>Payment Method</label>
+                <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+                    <label style="font-weight: normal; cursor: pointer;">
+                        <input type="radio" name="payment_method" value="Cash on Delivery" checked onchange="toggleCardDetails(false)"> Cash on Delivery
+                    </label>
+                    <label style="font-weight: normal; cursor: pointer;">
+                        <input type="radio" name="payment_method" value="Online Payment" onchange="toggleCardDetails(true)"> Online Payment
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" name="address" rows="3" placeholder="Enter your full delivery address..." required></textarea>
+            </div>
+
+            <div id="cardDetails" style="display: none;">
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <div class="input-icon">
+                        <i class="far fa-credit-card"></i>
+                        <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group half">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="pay-btn" id="payBtn">Place Order</button>
+        </form>
+    </div>
+
+    <script>
+        // Load total from cart
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let total = 0;
+        // MenuPage2 uses 'qty', order.html uses 'quantity'
+        cart.forEach(item => total += (item.price * (item.quantity || item.qty || 1)));
+        
+        document.getElementById("payAmount").innerText = "₹" + total;
+        document.getElementById("formTotalAmount").value = total;
+
+        function toggleCardDetails(show) {
+            const cardDetails = document.getElementById('cardDetails');
+            const inputs = cardDetails.querySelectorAll('input');
+            const payBtn = document.getElementById('payBtn');
+            
+            if (show) {
+                cardDetails.style.display = 'block';
+                payBtn.innerText = 'Pay Now';
+                inputs.forEach(input => input.setAttribute('required', 'true'));
+            } else {
+                cardDetails.style.display = 'none';
+                payBtn.innerText = 'Place Order';
+                inputs.forEach(input => input.removeAttribute('required'));
+            }
+        }
+
+        // Auto-format card number
+        document.getElementById('cardNumber').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{4})/g, '$1 ').trim();
+        });
+        
+        // Auto-format expiry date
+        document.getElementById('expiry').addEventListener('input', function (e) {
+            e.target.value = e.target.value.replace(/[^\d]/g, '').replace(/(.{2})/, '$1/').trim();
+            if(e.target.value.length > 5) e.target.value = e.target.value.substring(0, 5);
+        });
+
+        // Clear local storage cart on submit
+        document.getElementById("paymentForm").addEventListener("submit", function() {
+            localStorage.removeItem("cart");
+        });
+    </script>
+</body>
+</html>

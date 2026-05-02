@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Order</title>
+</head>
+<body>
+  <h1>Your Order</h1>
+  <div id="orderItems"></div>
+  <h2 id="totalPrice"></h2>
+  <button id="checkoutBtn" style="display:none; padding: 10px 20px; background-color: #ff5722; color: white; border: none; cursor: pointer; font-size: 18px; margin-top: 20px;" onclick="window.location.href='Payment.html'">Proceed to Payment</button>
+
+  <script>
+    let user_name = "Madhubala"; // static for now
+
+    // 🔥 Fetch cart from DB (not just localStorage)
+    function fetchCartFromDB() {
+      // fetch("http://localhost:4000/cart" )
+      fetch("http://localhost:4000/cart", { credentials: "include" })
+        .then(res => res.json())
+        .then(cart => {
+          localStorage.setItem("cart", JSON.stringify(cart)); // sync localStorage
+          renderCart();
+        })
+        .catch(err => console.error("❌ Error fetching cart:", err));
+    }
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let container = document.getElementById("orderItems");
+      let total = 0;
+      container.innerHTML = "";
+      cart.forEach((item, index) => {
+  let div = document.createElement("div");
+  div.innerHTML = `
+    <b>${item.product_name}</b> - ₹${item.price} x ${item.quantity}
+    <button onclick="decrement(${index})">-</button>
+    <button onclick="increment(${index})">+</button>
+  `;
+  container.appendChild(div);
+  total += item.price * item.quantity;
+});
+      document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+      
+      let checkoutBtn = document.getElementById("checkoutBtn");
+      if (cart.length > 0) {
+        checkoutBtn.style.display = "block";
+      } else {
+        checkoutBtn.style.display = "none";
+      }
+    }
+
+    function updateDB(item) {
+      fetch("http://localhost:4000/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include", 
+        body: JSON.stringify({
+          product_name: item.product_name,
+          price: item.price,
+          quantity: item.quantity
+        })
+      })
+      .then(res => res.text())
+      .then(msg => console.log("✅ DB Response:", msg))
+      .catch(err => console.error("❌ DB Error:", err));
+    }
+
+    function increment(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].quantity += 1;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateDB(cart[index]);
+      renderCart();
+    }
+
+    function decrement(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart[index].quantity > 1) {
+        cart[index].quantity -= 1;
+        updateDB(cart[index]);
+      } else {
+        cart.splice(index, 1);
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // 🔥 Load cart from DB every time page opens
+    fetchCartFromDB();
+  </script>
+</body>
+</html>

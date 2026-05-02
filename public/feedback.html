@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback Form</title>
+    <style>
+     
+      :root {
+        --primary-color: #7a1f2b;   /* deep maroon */
+        --secondary-color: #ff7a45; /* orange/coral */
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("assests/g1.jpg") no-repeat center center/cover;
+  position: relative;
+}
+
+/* Background Blur Overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+.gfcontainer {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #f3961c, #ff5e62); /* changed */
+  border-radius: 20px;
+  padding: 30px;
+  width: 400px;
+  max-width: 400px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #5a1a22; /* changed */
+}
+
+.gco {
+  margin-bottom: 15px;
+}
+
+.gco label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: block;
+  color: #5a1a22; /* changed */
+}
+
+.gco input,
+.gco textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 15px;
+  background: #f1f1f1; /* changed */
+  color: #333; /* changed */
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.gco input::placeholder,
+.gco textarea::placeholder {
+  color: #888; /* changed */
+}
+
+.gco input:focus,
+.gco textarea:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 8px rgba(255, 122, 69, 0.6);
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* ⭐ Rating */
+.rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  margin: 15px 0 20px;
+}
+.rating:hover span{
+  color: #FFD700;
+}
+
+.rating input {
+  display: none;
+}
+
+.rating label {
+  font-size: 28px;
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.rating input:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+  color: #FFD700;
+}
+
+/* 🔘 Button */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #5a1a22; /* changed */
+  color: #fff;
+  transform: translateY(-2px);
+}
+    </style>
+  </head>
+
+  <body>
+<script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        alert("First login or signup");
+        window.location.href = "Login.html";
+    }
+</script>
+    <div class="gfcontainer">
+      <div class="form-header">
+        <h1>Feedback Form</h1>
+      </div>
+      <form action="/feedback" method="post">
+        <div class="gco">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+        </div>
+        <div class="gco">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+        </div>
+        <div class="gco">
+          <label for="no">Mobile No.</label>
+          <input type="text" id="no" name="no" placeholder="Enter your number" required />
+        </div>
+        <div class="gco">
+          <label for="comment">Comment</label>
+          <textarea id="comment" name="comment" placeholder="Write your feedback here..." required></textarea>
+        </div>
+
+        <!-- ⭐ Star Rating -->
+        <div class="rating">
+          <input type="radio" name="star" id="star1" value="1"/><label for="star1" required>★</label>
+          <input type="radio" name="star" id="star2" value="2"/><label for="star2">★</label>
+          <input type="radio" name="star" id="star3" value="3"/><label for="star3">★</label>
+          <input type="radio" name="star" id="star4" value="4"/><label for="star4">★</label>
+          <input type="radio" name="star" id="star5" value="5"/><label for="star5">★</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+      </form>
+    </div>
+  </body>
+</html>

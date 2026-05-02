@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - ABES Canteen</title>
+
+<link rel="stylesheet" href="css/AboutUs.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+<script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        alert("First login or signup");
+        window.location.href = "Login.html";
+    }
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2><i class="fa-solid fa-utensils"></i> ABES Canteen</h2>
+
+    <ul>
+        <li><a href="HomePage.html">Home</a></li>
+        <li><a href="MenuPage2.html">Menu</a></li>
+        <li><a href="AboutUs.html" class="active">About</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about">
+    <div class="about-text">
+        <h2>Our Story</h2>
+        <p>
+            ABES Canteen is not just a place to eat — it's a place to relax,
+            connect and enjoy with friends.
+        </p>
+
+        <p>
+            We provide fresh, hygienic and affordable food for students and staff.
+            Every dish is prepared with quality ingredients and care.
+        </p>
+
+        <a href="MenuPage2.html" class="btn">Explore Menu</a>
+    </div>
+
+    <div class="about-img">
+        <img src="assets/Canteen.png" alt="canteen" onerror="this.src='assets/g1.jpg'">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+
+    <div class="card">
+        <i class="fa-solid fa-bowl-food"></i>
+        <h3>Quality Food</h3>
+        <p>Fresh & hygienic meals</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h3>Affordable</h3>
+        <p>Budget friendly prices</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Fast Service</h3>
+        <p>No long waiting</p>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Student Friendly</h3>
+        <p>Comfortable space</p>
+    </div>
+
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stat">
+        <h1>2000+</h1>
+        <p>Happy Customers</p>
+    </div>
+
+    <div class="stat">
+        <h1>50+</h1>
+        <p>Menu Items</p>
+    </div>
+
+    <div class="stat">
+        <h1>5+</h1>
+        <p>Years Experience</p>
+    </div>
+
+    <div class="stat">
+        <h1>15+</h1>
+        <p>Staff</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <h2>ABES Canteen</h2>
+    <p>Serving tasty & affordable food ❤️</p>
+</footer>
+
+</body>
+</html>

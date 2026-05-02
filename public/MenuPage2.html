@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Canteen</title>
+<link rel="stylesheet" href="css/style2.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        alert("First login or signup");
+        window.location.href = "Login.html";
+    }
+</script>
+
+<!-- Sidebar -->
+<div class="sidebar">
+<h2><i class="fas fa-utensils"></i> Food Menu</h2>
+
+<ul>
+<li onclick="showItems('snacks')">🍟 Snacks</li>
+<li onclick="showItems('hot')">☕ Hot Beverages</li>
+<li onclick="showItems('shakes')">🥤 Shakes</li>
+<li onclick="showItems('cool')">🧃 Cool Refreshers</li>
+<li onclick="showItems('mocktails')">🍹 Mocktails</li>
+<li onclick="showItems('burgers')">🍔 Burgers</li>
+<li onclick="showItems('sandwich')">🥪 Sandwich</li>
+<li onclick="showItems('maggi')">🍜 Maggi</li>
+<li onclick="showItems('parantha')">🫓 Parantha</li>
+<li onclick="showItems('pudding')">🍮 Pudding</li>
+<li onclick="showItems('south')">🥘 South Indian</li>
+<li onclick="showItems('chinese')">🍝 Chinese</li>
+<li onclick="showItems('foodie')">🍕 Just Foodie</li>
+<li onclick="showItems('samosa')">🥟 Samosa</li>
+</ul>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="topbar">
+<h1>Let's Break The Hunger 🍽️</h1>
+
+<button onclick="openCart()">
+<i class="fas fa-shopping-cart"></i>
+Cart (<span id="cartCount">0</span>)
+</button>
+</div>
+
+<div id="foodContainer" class="food-container"></div>
+
+</div>
+
+<!-- Cart -->
+<div class="cart-box" id="cartBox">
+
+<div class="cart-header">
+<h2>Your Cart</h2>
+<button onclick="closeCart()">✖</button>
+</div>
+
+<div id="cartItems"></div>
+
+<h3>Total ₹<span id="totalPrice">0</span></h3>
+
+<button class="checkout-btn" onclick="checkout()">
+Checkout
+</button>
+
+</div>
+
+<script src="js/MenuPage2.js"></script>
+</body>
+</html>
