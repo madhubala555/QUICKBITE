@@ -1,11 +1,11 @@
 const mysql = require('mysql2');
 
 const db = mysql.createConnection({
-  host: "localhost",
-  port: 3308,
+  host: "tramway.proxy.rlwy.net",
+  port: 25952,
   user: "root",
-  password: "madhubala",
-  database: "canteen"
+  password: "eoEgodzLWuBNlQUbzKDdqdFqIybQRGzG",
+  database: "railway"
 });
 
 db.connect((err) => {
